@@ -1,0 +1,143 @@
+---
+title: 'SDS 390: Methods in Biostatistics and Epidemiology Homework #10'
+author: "My My Tran"
+date: "2024-04-25"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+** Received additional grace days!**
+
+## **Problem 1** (Sketching Survival Curves). 
+
+Immediately after a heart transplant, patients are randomly assigned to two treatment therapies to improve recovery from the transplant: therapy 1 and therapy 2. The patients are then followed for up to 5 years after their surgery. Define the time-to-event random variable T as the time (in months) until recovery after a heart transplant. For each of the following study descriptions involving T, sketch the graph of the survival curve (or curves) with as much detail as necessary. Please note that all subparts are independent of one another.
+
+**(a) Therapy 1 is not very effective shortly after surgery, but everybody recovers before the study period is over.**
+
+![](problem1a.png){width="50%"}
+
+Since therapy 1 is not very effective shortly after surgery, the survival probability (recovery) starts at 1 and declines slowly, but since everybody recovers before the study period is over (5 years), we see a faster decline after the first year or so and the survival probability drops to 0 by the fifth year mark.  
+
+
+**(b) Therapy 2 is very effective shortly after surgery, but becomes less effective after 3 years. Not every patient fully recovers by the end of the study period.**
+
+![](problem1b.png){width="50%"}
+
+During the first two years, there is a strong decline since the therapy is very effectively shortly after the surgery. After the three year mark, recovery is much slower, and the survival probability does not reach zero since not every patient fully covers by the end of the five years. 
+
+
+**(c) Therapy 1 is consistently more effective than therapy 2 over time. (Please place both curves on the same plot.)**
+
+![](problem1c.png){width="50%"}
+
+Since therapy 1 is consistently more effective than therapy 2 over time, the curve is much steeper since the recovery is faster, whereas therapy 2 is less effective and its curve tends to lie outside of therapy 1's curve.
+
+
+**(d) Therapy 1 is more effective than therapy 2 for the first 2.5 years, and then therapy 2 is more effective than therapy 1 for the remaining duration of the study.**
+
+![](problem1d.png){width="50%"}
+
+Since therapy 1 is more effective than therapy 2 for the first 2.5 years, the curve is much steeper at first, then there is a trade-off at that 2.5 year mark, where therapy 2 declines quicker reaching up to the 5th year.
+
+## **Problem 2** (Comparing Survival Curves). 
+
+Continuing with the scenario above, suppose that you conducted a log-rank test to formally compare times-to-recovery for heart transplant patients on therapy 1 versus therapy 2.
+
+**(a) If the survival experiences within each of the therapy groups looked like that described in part (c), would you expect the log-rank test to be able to detect those difference in survival? Briefly explain why or why not.**
+
+Yes, if the survival experiences within each of the therapy groups looked like that described in part (c), we would expect the log-rank test to be able to detect the difference in survival. This is because the patients in therapy 1 had a higher probability of recovery, showing a consistent, faster decline over time compared to therapy 2 throughout the 5 years. We would be able to test a significance difference in survival using the log-rank test when the risk of an event is consistently larger for one group than the other.
+
+
+**(b) If the survival experiences within each of the therapy groups looked like that described in part (d), would you expect the log-rank test to be able to detect those difference in survival? Briefly explain why or why not.**
+
+If the survival experiences within each of the therapy groups looked like that described in part (d), we would not expect the log-rank test to be able to detect those difference in survival. This is because therapy 1 is more effective than therapy 2 for the first 2.5 years, but there is a trade-off at the 2.5 year mark where the two types of therapies cross, and therapy 2 declines quicker. The log-rank test might not be able to detect a difference between the two groups when the survival curves cross. 
+
+
+## **Problem 3 (Inference at Time 0).**
+
+**Provide a brief explanation of why the estimated variance of S_hatKM(0), and hence the standard error of S_hatKM(0), is always equal to 0.**
+
+At t = 0, the Kaplan-Meier estimator for this point is 1. Therefore, given S_hatKM(0), this means that there are no events or censoring before t = 0. When we calculate the standard error of the Kaplan-Meier estimator, we square root the estimated variance, but since the variance is 0, the SE results in 0. There is no variability in the survival function at t = 0.
+
+## **Problem 4 (Veterans Administration (VA) Lung Cancer Study).**
+
+The U.S. Veterans Administration lung cancer trial studied 137 males with advanced inoperable lung cancer. The subjects were randomly assigned to either a standard chemotherapy treatment or a test chemotherapy treatment and were then followed forward in time until their deaths. Several additional variables were also measured on the subjects. In particular, the relevant variables are:
+• trt: an indicator of whether the patient received standard chemotherapy (= 1) or test chemotherapy (= 2)
+• celltype: the type of cells in which the cancer developed, categorized as squamous (= 1), small cell (= 2), adeno (= 3), and large (= 4)
+• time: the survival time (in days)
+• status: the status indicator of whether the patient experienced the event (= 1) or was censored (= 0)
+• karno: Karnofsky performance scale index score, in which higher values indicate an improved condition.
+In particular, Karnofsky scores are used to quantify a cancer patient’s functional impairment. The score is measured on a 0 to 100 scale in increments of 10, with 0 indicating that the subject is dead and 100 indicating that the subject shows no signs of disease.
+• diagtime: months from diagnosis to randomization
+• age: age (in years) at randomization
+• prior: an indicator of whether the patient received (= 1) or did not receive (= 0) prior therapy for
+their cancer
+
+**(a) Create a Kaplan-Meier curve with a complementary log-log confidence interval summarizing the sur- vival experience across all 137 men. (Use time as the time-to-event variable.) Write a few sentences summarizing the survival pattern over time.**
+
+From 0 to around 250 days, there is a significant decline in the survival probability. This large drop tells us that a lot of veterans did not survive the event (ie experienced death). We can see that the survival probability drops close to or at 0 by the end of the study period (1000 days).
+
+```{r}
+library(survival) 
+library(survminer)
+library(readr)
+library(tidyverse)
+veteran <- read_csv("veteran.csv")
+```
+
+
+```{r}
+# Fitting the Kaplan-Meier curve
+va_surv <- survfit(Surv(time, status) ~ 1, data = veteran, conf.type = "log-log")
+# Creating a GGplot style graphic of the Kaplan-Meier curve
+ggsurvplot(va_surv, conf.int = FALSE, censor = FALSE, xlab = "Time (days)")
+```
+
+
+**(b) Update your plot from (a) to now include two overlaid Kaplan-Meier curves: one for the patients who received standard chemotherapy and the other for patients who received test chemotherapy. What do you observe about the survival probabilities for the two groups of subjects?**
+
+trt = 1 indicates that the patient received standard chemotherapy and trt = 2 indicates that the patient received the test chemotherapy. The standard chemotherapy was initially more effective early on (not as steep as the test chemotherapy curve), which represented a higher survival probability. However, the curves cross around 200 days in the study, meaning the standard chemotherapy became more effective and declined rapidly, and eventually the standard chemotherapy reached a survival probability of 0 before the test chemotherapy did.
+
+```{r}
+# Fitting the Kaplan-Meier curve, broken down by the relevant exposure groups
+va_surv_tx <- survfit(Surv(time, status) ~ trt, data = veteran, conf.type = "log-log")
+# Visualize the Kaplan-Meier curves
+ggsurvplot(survfit(Surv(time, status) ~ trt, data = veteran, conf.type="log-log"), censor=F, conf.int=T)
+```
+
+
+**(c) Calculate the restricted mean survival time in each treatment group, as well as the 10th, 50th, and 90th percentiles of each survival distribution. Write a few sentences summarizing your findings and what they suggest about the survival experience of patients on the standard versus test chemotherapy.**
+
+The restricted mean survival time is 124 for the standard chemotherapy and 142 for test chemotherapy. This suggests that on average, the patients who had test chemotherapy are expected to survive 18 days longer than those who had standard chemotherapy. From the RMST, there was a longer survival time for those who had test chemotherapy. The corresponding 10th, 50th, and 90th percentiles for the standard chemotherapy is 10 days, 103 days, 287 days respectively. The corresponding 10th, 50th, and 90th percentiles for the test chemotherapy is 8 days, 52.5 days, and 378 days respectively. The percentiles represents the survival times at which 10%, 50%, and 90% of the patients experienced death. The percentiles for standard chemotherapy is higher for 10% (10 vs 8, and 52.5 vs 103) however, at 90% it suggests that those who had test chemotherapy survive longer (287 vs 378).
+
+```{r}
+# The print() function can be used to extract information such as the restricted mean # survival time(s) from the fitted Kaplan-Meier curves
+# Use ?print.survfit to look up options for the rmean argument
+print(va_surv_tx, rmean = "common")
+# The quantile() function can be used to extract percentile estimates from the fitted # Kaplan-Meier curves.
+# Use ?quantile.survfit to look up additional information
+quantile(va_surv_tx, c(0.10, 0.50, 0.90))$quantile
+```
+
+**(d) Conduct a log-rank test to compare the survival curves of both treatment groups and interpret your result.**
+
+From the log-rank test, we fail to reject the null hypothesis (p = 0.9) and conclude that there is no significant difference in survival between the two treatment groups (test and standard chemotherapy treatments).
+
+```{r}
+# Comparing the survival curves between the two exposure groups
+survdiff(Surv(time, status) ~ trt, data = veteran)
+```
+
+**(e) It may be beneficial to incorporate health as a variable in the analysis. Patients with low Karnofsky scores are less healthy than patients with high Karnofsky scores, and this may have implications for the effectiveness of the experimental treatment. Classify all patients with Karnofsky scores of 60 or below as having “low” Karnofsky scores and all patients with Karnofsky scores greater than 60 as having “high” Karnofsky scores. Then, create a Kaplan-Meier curve for each of the four groups (corresponding to each treatment/Karnofsky score combination) and conduct a log-rank test to compare the survival curves of the four groups. Did incorporating health into your analysis impact your conclusions? Note: incorporating additional variables into the Kaplan-Meier curve or log-rank test works like other model specifications, in that we simply add the additional variables after the tilde: ∼ trt + karno_cat. Despite the additive specification, survfit() and survdiff() will automatically consider the interaction between these terms.**
+
+From conducting a log-rank test to compare the survival curves of the four groups, incorporating health into our analysis did have a statistically significant difference (p = 8e-06) which does impact our conclusions.
+
+```{r}
+veteran$karno_cat <- ifelse(veteran$karno <= 60, "low", "high")
+
+va_surv_e <- survfit(Surv(time, status) ~ trt + karno_cat, data = veteran, conf.type = "log-log")
+ggsurvplot(va_surv_e, data = veteran, conf.int = T, conf.type = "log-log", palette = c("blue", "red", "green", "purple"))
+survdiff(Surv(time, status) ~ trt + karno_cat, data = veteran)
+```
+

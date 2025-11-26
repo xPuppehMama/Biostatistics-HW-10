@@ -1,0 +1,493 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={SDS 390: Methods in Biostatistics and Epidemiology Homework \#10},
+  pdfauthor={My My Tran},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{SDS 390: Methods in Biostatistics and Epidemiology Homework \#10}
+\author{My My Tran}
+\date{2024-04-25}
+
+\begin{document}
+\maketitle
+
+** Received additional grace days!**
+
+\hypertarget{problem-1-sketching-survival-curves.}{%
+\subsection{\texorpdfstring{\textbf{Problem 1} (Sketching Survival
+Curves).}{Problem 1 (Sketching Survival Curves).}}\label{problem-1-sketching-survival-curves.}}
+
+Immediately after a heart transplant, patients are randomly assigned to
+two treatment therapies to improve recovery from the transplant: therapy
+1 and therapy 2. The patients are then followed for up to 5 years after
+their surgery. Define the time-to-event random variable T as the time
+(in months) until recovery after a heart transplant. For each of the
+following study descriptions involving T, sketch the graph of the
+survival curve (or curves) with as much detail as necessary. Please note
+that all subparts are independent of one another.
+
+\textbf{(a) Therapy 1 is not very effective shortly after surgery, but
+everybody recovers before the study period is over.}
+
+\includegraphics[width=0.5\textwidth,height=\textheight]{problem1a.png}
+
+Since therapy 1 is not very effective shortly after surgery, the
+survival probability (recovery) starts at 1 and declines slowly, but
+since everybody recovers before the study period is over (5 years), we
+see a faster decline after the first year or so and the survival
+probability drops to 0 by the fifth year mark.
+
+\textbf{(b) Therapy 2 is very effective shortly after surgery, but
+becomes less effective after 3 years. Not every patient fully recovers
+by the end of the study period.}
+
+\includegraphics[width=0.5\textwidth,height=\textheight]{problem1b.png}
+
+During the first two years, there is a strong decline since the therapy
+is very effectively shortly after the surgery. After the three year
+mark, recovery is much slower, and the survival probability does not
+reach zero since not every patient fully covers by the end of the five
+years.
+
+\textbf{(c) Therapy 1 is consistently more effective than therapy 2 over
+time. (Please place both curves on the same plot.)}
+
+\includegraphics[width=0.5\textwidth,height=\textheight]{problem1c.png}
+
+Since therapy 1 is consistently more effective than therapy 2 over time,
+the curve is much steeper since the recovery is faster, whereas therapy
+2 is less effective and its curve tends to lie outside of therapy 1's
+curve.
+
+\textbf{(d) Therapy 1 is more effective than therapy 2 for the first 2.5
+years, and then therapy 2 is more effective than therapy 1 for the
+remaining duration of the study.}
+
+\includegraphics[width=0.5\textwidth,height=\textheight]{problem1d.png}
+
+Since therapy 1 is more effective than therapy 2 for the first 2.5
+years, the curve is much steeper at first, then there is a trade-off at
+that 2.5 year mark, where therapy 2 declines quicker reaching up to the
+5th year.
+
+\hypertarget{problem-2-comparing-survival-curves.}{%
+\subsection{\texorpdfstring{\textbf{Problem 2} (Comparing Survival
+Curves).}{Problem 2 (Comparing Survival Curves).}}\label{problem-2-comparing-survival-curves.}}
+
+Continuing with the scenario above, suppose that you conducted a
+log-rank test to formally compare times-to-recovery for heart transplant
+patients on therapy 1 versus therapy 2.
+
+\textbf{(a) If the survival experiences within each of the therapy
+groups looked like that described in part (c), would you expect the
+log-rank test to be able to detect those difference in survival? Briefly
+explain why or why not.}
+
+Yes, if the survival experiences within each of the therapy groups
+looked like that described in part (c), we would expect the log-rank
+test to be able to detect the difference in survival. This is because
+the patients in therapy 1 had a higher probability of recovery, showing
+a consistent, faster decline over time compared to therapy 2 throughout
+the 5 years. We would be able to test a significance difference in
+survival using the log-rank test when the risk of an event is
+consistently larger for one group than the other.
+
+\textbf{(b) If the survival experiences within each of the therapy
+groups looked like that described in part (d), would you expect the
+log-rank test to be able to detect those difference in survival? Briefly
+explain why or why not.}
+
+If the survival experiences within each of the therapy groups looked
+like that described in part (d), we would not expect the log-rank test
+to be able to detect those difference in survival. This is because
+therapy 1 is more effective than therapy 2 for the first 2.5 years, but
+there is a trade-off at the 2.5 year mark where the two types of
+therapies cross, and therapy 2 declines quicker. The log-rank test might
+not be able to detect a difference between the two groups when the
+survival curves cross.
+
+\hypertarget{problem-3-inference-at-time-0.}{%
+\subsection{\texorpdfstring{\textbf{Problem 3 (Inference at Time
+0).}}{Problem 3 (Inference at Time 0).}}\label{problem-3-inference-at-time-0.}}
+
+\textbf{Provide a brief explanation of why the estimated variance of
+S\_hatKM(0), and hence the standard error of S\_hatKM(0), is always
+equal to 0.}
+
+At t = 0, the Kaplan-Meier estimator for this point is 1. Therefore,
+given S\_hatKM(0), this means that there are no events or censoring
+before t = 0. When we calculate the standard error of the Kaplan-Meier
+estimator, we square root the estimated variance, but since the variance
+is 0, the SE results in 0. There is no variability in the survival
+function at t = 0.
+
+\hypertarget{problem-4-veterans-administration-va-lung-cancer-study.}{%
+\subsection{\texorpdfstring{\textbf{Problem 4 (Veterans Administration
+(VA) Lung Cancer
+Study).}}{Problem 4 (Veterans Administration (VA) Lung Cancer Study).}}\label{problem-4-veterans-administration-va-lung-cancer-study.}}
+
+The U.S. Veterans Administration lung cancer trial studied 137 males
+with advanced inoperable lung cancer. The subjects were randomly
+assigned to either a standard chemotherapy treatment or a test
+chemotherapy treatment and were then followed forward in time until
+their deaths. Several additional variables were also measured on the
+subjects. In particular, the relevant variables are: • trt: an indicator
+of whether the patient received standard chemotherapy (= 1) or test
+chemotherapy (= 2) • celltype: the type of cells in which the cancer
+developed, categorized as squamous (= 1), small cell (= 2), adeno (= 3),
+and large (= 4) • time: the survival time (in days) • status: the status
+indicator of whether the patient experienced the event (= 1) or was
+censored (= 0) • karno: Karnofsky performance scale index score, in
+which higher values indicate an improved condition. In particular,
+Karnofsky scores are used to quantify a cancer patient's functional
+impairment. The score is measured on a 0 to 100 scale in increments of
+10, with 0 indicating that the subject is dead and 100 indicating that
+the subject shows no signs of disease. • diagtime: months from diagnosis
+to randomization • age: age (in years) at randomization • prior: an
+indicator of whether the patient received (= 1) or did not receive (= 0)
+prior therapy for their cancer
+
+\textbf{(a) Create a Kaplan-Meier curve with a complementary log-log
+confidence interval summarizing the sur- vival experience across all 137
+men. (Use time as the time-to-event variable.) Write a few sentences
+summarizing the survival pattern over time.}
+
+From 0 to around 250 days, there is a significant decline in the
+survival probability. This large drop tells us that a lot of veterans
+did not survive the event (ie experienced death). We can see that the
+survival probability drops close to or at 0 by the end of the study
+period (1000 days).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(survival) }
+\FunctionTok{library}\NormalTok{(survminer)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: ggplot2
+\end{verbatim}
+
+\begin{verbatim}
+## Loading required package: ggpubr
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attaching package: 'survminer'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:survival':
+## 
+##     myeloma
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readr)}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v dplyr     1.1.3     v stringr   1.5.0
+## v forcats   1.0.0     v tibble    3.2.1
+## v lubridate 1.9.2     v tidyr     1.3.0
+## v purrr     1.0.2
+\end{verbatim}
+
+\begin{verbatim}
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{veteran }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"veteran.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 137 Columns: 8
+## -- Column specification --------------------------------------------------------
+## Delimiter: ","
+## chr (1): celltype
+## dbl (7): trt, time, status, karno, diagtime, age, prior
+## 
+## i Use `spec()` to retrieve the full column specification for this data.
+## i Specify the column types or set `show_col_types = FALSE` to quiet this message.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Fitting the Kaplan{-}Meier curve}
+\NormalTok{va\_surv }\OtherTok{\textless{}{-}} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(time, status) }\SpecialCharTok{\textasciitilde{}} \DecValTok{1}\NormalTok{, }\AttributeTok{data =}\NormalTok{ veteran, }\AttributeTok{conf.type =} \StringTok{"log{-}log"}\NormalTok{)}
+\CommentTok{\# Creating a GGplot style graphic of the Kaplan{-}Meier curve}
+\FunctionTok{ggsurvplot}\NormalTok{(va\_surv, }\AttributeTok{conf.int =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{censor =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Time (days)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{SDS390-HW10-MT_files/figure-latex/unnamed-chunk-2-1.pdf}
+
+\textbf{(b) Update your plot from (a) to now include two overlaid
+Kaplan-Meier curves: one for the patients who received standard
+chemotherapy and the other for patients who received test chemotherapy.
+What do you observe about the survival probabilities for the two groups
+of subjects?}
+
+trt = 1 indicates that the patient received standard chemotherapy and
+trt = 2 indicates that the patient received the test chemotherapy. The
+standard chemotherapy was initially more effective early on (not as
+steep as the test chemotherapy curve), which represented a higher
+survival probability. However, the curves cross around 200 days in the
+study, meaning the standard chemotherapy became more effective and
+declined rapidly, and eventually the standard chemotherapy reached a
+survival probability of 0 before the test chemotherapy did.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Fitting the Kaplan{-}Meier curve, broken down by the relevant exposure groups}
+\NormalTok{va\_surv\_tx }\OtherTok{\textless{}{-}} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(time, status) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ trt, }\AttributeTok{data =}\NormalTok{ veteran, }\AttributeTok{conf.type =} \StringTok{"log{-}log"}\NormalTok{)}
+\CommentTok{\# Visualize the Kaplan{-}Meier curves}
+\FunctionTok{ggsurvplot}\NormalTok{(}\FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(time, status) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ trt, }\AttributeTok{data =}\NormalTok{ veteran, }\AttributeTok{conf.type=}\StringTok{"log{-}log"}\NormalTok{), }\AttributeTok{censor=}\NormalTok{F, }\AttributeTok{conf.int=}\NormalTok{T)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{SDS390-HW10-MT_files/figure-latex/unnamed-chunk-3-1.pdf}
+
+\textbf{(c) Calculate the restricted mean survival time in each
+treatment group, as well as the 10th, 50th, and 90th percentiles of each
+survival distribution. Write a few sentences summarizing your findings
+and what they suggest about the survival experience of patients on the
+standard versus test chemotherapy.}
+
+The restricted mean survival time is 124 for the standard chemotherapy
+and 142 for test chemotherapy. This suggests that on average, the
+patients who had test chemotherapy are expected to survive 18 days
+longer than those who had standard chemotherapy. From the RMST, there
+was a longer survival time for those who had test chemotherapy. The
+corresponding 10th, 50th, and 90th percentiles for the standard
+chemotherapy is 10 days, 103 days, 287 days respectively. The
+corresponding 10th, 50th, and 90th percentiles for the test chemotherapy
+is 8 days, 52.5 days, and 378 days respectively. The percentiles
+represents the survival times at which 10\%, 50\%, and 90\% of the
+patients experienced death. The percentiles for standard chemotherapy is
+higher for 10\% (10 vs 8, and 52.5 vs 103) however, at 90\% it suggests
+that those who had test chemotherapy survive longer (287 vs 378).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# The print() function can be used to extract information such as the restricted mean \# survival time(s) from the fitted Kaplan{-}Meier curves}
+\CommentTok{\# Use ?print.survfit to look up options for the rmean argument}
+\FunctionTok{print}\NormalTok{(va\_surv\_tx, }\AttributeTok{rmean =} \StringTok{"common"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call: survfit(formula = Surv(time, status) ~ trt, data = veteran, conf.type = "log-log")
+## 
+##        n events rmean* se(rmean) median 0.95LCL 0.95UCL
+## trt=1 69     64    124      14.8  103.0      54     126
+## trt=2 68     64    142      26.8   52.5      43      90
+##     * restricted mean with upper limit =  999
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# The quantile() function can be used to extract percentile estimates from the fitted \# Kaplan{-}Meier curves.}
+\CommentTok{\# Use ?quantile.survfit to look up additional information}
+\FunctionTok{quantile}\NormalTok{(va\_surv\_tx, }\FunctionTok{c}\NormalTok{(}\FloatTok{0.10}\NormalTok{, }\FloatTok{0.50}\NormalTok{, }\FloatTok{0.90}\NormalTok{))}\SpecialCharTok{$}\NormalTok{quantile}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       10    50  90
+## trt=1 10 103.0 287
+## trt=2  8  52.5 378
+\end{verbatim}
+
+\textbf{(d) Conduct a log-rank test to compare the survival curves of
+both treatment groups and interpret your result.}
+
+From the log-rank test, we fail to reject the null hypothesis (p = 0.9)
+and conclude that there is no significant difference in survival between
+the two treatment groups (test and standard chemotherapy treatments).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Comparing the survival curves between the two exposure groups}
+\FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(time, status) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ trt, }\AttributeTok{data =}\NormalTok{ veteran)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(time, status) ~ trt, data = veteran)
+## 
+##        N Observed Expected (O-E)^2/E (O-E)^2/V
+## trt=1 69       64     64.5   0.00388   0.00823
+## trt=2 68       64     63.5   0.00394   0.00823
+## 
+##  Chisq= 0  on 1 degrees of freedom, p= 0.9
+\end{verbatim}
+
+\textbf{(e) It may be beneficial to incorporate health as a variable in
+the analysis. Patients with low Karnofsky scores are less healthy than
+patients with high Karnofsky scores, and this may have implications for
+the effectiveness of the experimental treatment. Classify all patients
+with Karnofsky scores of 60 or below as having ``low'' Karnofsky scores
+and all patients with Karnofsky scores greater than 60 as having
+``high'' Karnofsky scores. Then, create a Kaplan-Meier curve for each of
+the four groups (corresponding to each treatment/Karnofsky score
+combination) and conduct a log-rank test to compare the survival curves
+of the four groups. Did incorporating health into your analysis impact
+your conclusions? Note: incorporating additional variables into the
+Kaplan-Meier curve or log-rank test works like other model
+specifications, in that we simply add the additional variables after the
+tilde: ∼ trt + karno\_cat. Despite the additive specification, survfit()
+and survdiff() will automatically consider the interaction between these
+terms.}
+
+From conducting a log-rank test to compare the survival curves of the
+four groups, incorporating health into our analysis did have a
+statistically significant difference (p = 8e-06) which does impact our
+conclusions.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{veteran}\SpecialCharTok{$}\NormalTok{karno\_cat }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(veteran}\SpecialCharTok{$}\NormalTok{karno }\SpecialCharTok{\textless{}=} \DecValTok{60}\NormalTok{, }\StringTok{"low"}\NormalTok{, }\StringTok{"high"}\NormalTok{)}
+
+\NormalTok{va\_surv\_e }\OtherTok{\textless{}{-}} \FunctionTok{survfit}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(time, status) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ trt }\SpecialCharTok{+}\NormalTok{ karno\_cat, }\AttributeTok{data =}\NormalTok{ veteran, }\AttributeTok{conf.type =} \StringTok{"log{-}log"}\NormalTok{)}
+\FunctionTok{ggsurvplot}\NormalTok{(va\_surv\_e, }\AttributeTok{data =}\NormalTok{ veteran, }\AttributeTok{conf.int =}\NormalTok{ T, }\AttributeTok{conf.type =} \StringTok{"log{-}log"}\NormalTok{, }\AttributeTok{palette =} \FunctionTok{c}\NormalTok{(}\StringTok{"blue"}\NormalTok{, }\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"purple"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{SDS390-HW10-MT_files/figure-latex/unnamed-chunk-6-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{survdiff}\NormalTok{(}\FunctionTok{Surv}\NormalTok{(time, status) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ trt }\SpecialCharTok{+}\NormalTok{ karno\_cat, }\AttributeTok{data =}\NormalTok{ veteran)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Call:
+## survdiff(formula = Surv(time, status) ~ trt + karno_cat, data = veteran)
+## 
+##                        N Observed Expected (O-E)^2/E (O-E)^2/V
+## trt=1, karno_cat=high 29       26     33.4      1.65      2.30
+## trt=1, karno_cat=low  40       38     31.1      1.54      2.09
+## trt=2, karno_cat=high 29       26     42.9      6.68     10.87
+## trt=2, karno_cat=low  39       38     20.6     14.80     18.65
+## 
+##  Chisq= 26.4  on 3 degrees of freedom, p= 8e-06
+\end{verbatim}
+
+\end{document}
